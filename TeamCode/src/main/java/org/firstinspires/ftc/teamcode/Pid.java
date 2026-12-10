@@ -17,8 +17,12 @@ public class Pid extends OpMode {
 
     private DcMotorEx shooter = null;
     private DcMotor intakeFront = null;
-    public static double NEW_P = 0.00095;
+    private double previous_time = 0;
+    private double previous_error = 0;
+    public static double NEW_P = 0.001;
+    public static double NEW_D = 0.0000003;
     public static double NEW_F = 0.0004;
+
     double targetVelocity = 1500;
     double error = 0;
     FtcDashboard dashboard = FtcDashboard.getInstance();
@@ -37,8 +41,11 @@ public class Pid extends OpMode {
     }
     @Override
     public void loop(){
+        long currentTime = System.nanoTime();
         error = targetVelocity - shooter.getVelocity();
-        double power = NEW_P * error + NEW_F *  targetVelocity;
+        double D = NEW_D * (error - previous_error) / (currentTime - previous_time);
+        double power = NEW_P * error + NEW_F *  targetVelocity + D;
+
         dashboardTelemetry.addData("ShooterVelocity",shooter.getVelocity());
         dashboardTelemetry.addData("Error",error);
         dashboardTelemetry.addData("Power",power);
@@ -59,5 +66,7 @@ public class Pid extends OpMode {
             intakeFront.setPower(0);
         }
 
+        previous_time = currentTime;
+        previous_error = error;
     }
 }

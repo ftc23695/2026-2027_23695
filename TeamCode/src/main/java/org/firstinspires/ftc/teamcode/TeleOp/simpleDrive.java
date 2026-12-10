@@ -24,12 +24,13 @@ public class simpleDrive extends OpMode {
     private DcMotorEx shooter = null;
     private Servo blocker = null;
     private Servo blockerFront = null;
+    private Servo flowerServo = null;
     double shooterVelocity = 0;
     boolean isReversed = false;
     boolean stoper = false;
-    int shootPower = 1500;
-    int idlePower = 0;
-    double thresholdPower = (shootPower * 0.9);
+
+
+    shooter1 shoot = new shooter1();
 
     @Override
     public void init() {
@@ -39,17 +40,17 @@ public class simpleDrive extends OpMode {
         rightBackDrive = hardwareMap.get(DcMotor.class, "right_back");
         intakeForward = hardwareMap.get(DcMotor.class, "intakeForward");
         intakeBack = hardwareMap.get(DcMotor.class, "intakeBack");
-        shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         blockerFront = hardwareMap.get(Servo.class, "frontBlocker");
         blocker = hardwareMap.get(Servo.class,"blocker");
-
+        flowerServo = hardwareMap.get(Servo.class, "flowerServo");
+        shoot.init();
         leftFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         leftBackDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         rightFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         rightBackDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intakeForward.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intakeBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        shooter.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+
 
         leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -57,9 +58,9 @@ public class simpleDrive extends OpMode {
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
         intakeForward.setDirection(DcMotor.Direction.FORWARD);
         intakeBack.setDirection(DcMotorSimple.Direction.FORWARD);
-        shooter.setDirection(DcMotorEx.Direction.REVERSE);
         blockerFront.setDirection(Servo.Direction.FORWARD);
         blocker.setDirection(Servo.Direction.FORWARD);
+        flowerServo.setDirection(Servo.Direction.FORWARD);
 
 
         leftFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -68,7 +69,7 @@ public class simpleDrive extends OpMode {
         rightBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intakeForward.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intakeBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shooter.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+
 
         telemetry.addData("status", "Initialized");
     }
@@ -98,7 +99,7 @@ public class simpleDrive extends OpMode {
 //    -x joystickL +x    -x joystickR +x
 //           -y                 -y
 //
-
+        flowerServo.setPosition(0.2);
         double drive = -gamepad1.left_stick_y;
         double strafe = gamepad1.left_stick_x;
         double turn = gamepad1.right_stick_x;
@@ -138,9 +139,8 @@ public class simpleDrive extends OpMode {
 //            rightFrontPower /= 4;
 //            rightBackPower /= 4;
 //        }
-
-        //Front Intake Code
-        if (left_bumper || (gamepad2.left_trigger > 0.5 && shooter.getVelocity() > thresholdPower)){
+        shoot.update();
+        if (left_bumper || (gamepad2.left_trigger > 0.5)){
             intakeMainSpeed =1;
         }
         else {
@@ -148,7 +148,7 @@ public class simpleDrive extends OpMode {
         }
 
         //Back Intake Code
-        if (right_bumper || (gamepad2.right_trigger > 0.5 && shooter.getVelocity() > thresholdPower)){
+        if (right_bumper || (gamepad2.right_trigger > 0.5)){
             intakeAltSpeed =1;
         }
         else {
@@ -162,18 +162,13 @@ public class simpleDrive extends OpMode {
 
         //Shooter Code
         if (gamepad2.left_trigger > 0.5){
-            shooterVelocity = shootPower;
             blockerFront.setPosition(0.36);
         }
         else if (gamepad2.right_trigger > 0.5) {
-            shooterVelocity = shootPower;
+
             blocker.setPosition(0.36);
         }
-        else if (gamepad2.a) {
-            shooterVelocity = shootPower;
-        }
         else {
-            shooterVelocity = idlePower;
             blockerFront.setPosition(0);
             blocker.setPosition(0);
         }
@@ -187,7 +182,6 @@ public class simpleDrive extends OpMode {
         rightFrontDrive.setPower(rightFrontPower);
         leftBackDrive.setPower(leftBackPower);
         rightBackDrive.setPower(rightBackPower);
-        shooter.setVelocity(shooterVelocity);
         if (isReversed) {
             intakeForward.setPower(intakeAltSpeed);
             intakeBack.setPower(intakeMainSpeed);
@@ -201,7 +195,7 @@ public class simpleDrive extends OpMode {
         telemetry.addData("right front motor expected", "power = %.2f", rightFrontPower);
         telemetry.addData("left rear motor expected", "power = %.2f", leftBackPower);
         telemetry.addData("right rear motor expected", "power = %.2f", rightBackPower);
-        telemetry.addData("shooter velocity", "velocity = %.2f", shooter.getVelocity());
+        telemetry.addData("shooter velocity", "velocity = %.2f", shoot.shooter.getVelocity());
         telemetry.addData("Reversed:", isReversed);
 
     }
@@ -215,7 +209,7 @@ public class simpleDrive extends OpMode {
         rightBackDrive.setPower(0);
         intakeBack.setPower(0);
         intakeForward.setPower(0);
-        shooter.setPower(0);
+        shoot.shooter.setPower(0);
     }
 
 }
