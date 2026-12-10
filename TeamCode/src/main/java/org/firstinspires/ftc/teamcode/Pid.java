@@ -19,7 +19,7 @@ public class Pid extends OpMode {
     private DcMotor intakeFront = null;
     public static double NEW_P = 0.00095;
     public static double NEW_F = 0.0004;
-    double targetVelocity = 1600;
+    double targetVelocity = 1500;
     double error = 0;
     FtcDashboard dashboard = FtcDashboard.getInstance();
     Telemetry dashboardTelemetry = dashboard.getTelemetry();
@@ -28,7 +28,7 @@ public class Pid extends OpMode {
     public void init(){
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         intakeFront = hardwareMap.get(DcMotor.class, "intakeForward");
-        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intakeFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooter.setDirection(DcMotorSimple.Direction.REVERSE);
         intakeFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
