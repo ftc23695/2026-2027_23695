@@ -28,7 +28,7 @@ public class simpleDrive extends OpMode {
 
     boolean isReversed = false;
     boolean stoper = false;
-
+    boolean isUp;
 
     shooter1 shoot = new shooter1();
 
@@ -43,7 +43,7 @@ public class simpleDrive extends OpMode {
         blockerFront = hardwareMap.get(Servo.class, "frontBlocker");
         blocker = hardwareMap.get(Servo.class,"blocker");
         flowerServo = hardwareMap.get(Servo.class, "flowerServo");
-        shoot.init();
+        shoot.init(hardwareMap);
         leftFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         leftBackDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         rightFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -139,7 +139,7 @@ public class simpleDrive extends OpMode {
 //            rightFrontPower /= 4;
 //            rightBackPower /= 4;
 //        }
-        shoot.update();
+        shoot.update(true);
         if (left_bumper || (gamepad2.left_trigger > 0.5)){
             intakeMainSpeed =1;
         }
@@ -213,4 +213,3 @@ public class simpleDrive extends OpMode {
     }
 
 }
-
