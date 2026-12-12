@@ -37,7 +37,8 @@ public class AutoWithGladius extends LinearOpMode {
     private final Pose point2Start = poseFactory.of(60.0288, 131.4142, 270);
     private final Pose point2 = poseFactory.of(60.4968, 33.843, 270);
     private final Pose point3Start = poseFactory.of(60.4968, 33.843, 270);
-    private final Pose point3 = poseFactory.of(12.8697, 94.0741, 0);
+    private final Pose point3 = poseFactory.of(10.1183, 94.5654, 0);
+
     private final Pose point3Control1 = poseFactory.of(31.8148, 6.0175, 0);
 
     shooter1 pid = new shooter1();
@@ -45,7 +46,7 @@ public class AutoWithGladius extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                shoot(1600, 6000),
+                shoot(1600, 8000),
                 follow(follower, path1()),
                 follow(follower, path2()),
                 follow(follower, path3()),

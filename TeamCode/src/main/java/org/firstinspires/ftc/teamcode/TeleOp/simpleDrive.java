@@ -28,7 +28,7 @@ public class simpleDrive extends OpMode {
 
     boolean isReversed = false;
     boolean stoper = false;
-    boolean isUp;
+    boolean isUp = true;
 
     shooter1 shoot = new shooter1();
 
@@ -173,8 +173,14 @@ public class simpleDrive extends OpMode {
             blocker.setPosition(0);
         }
 
-
-
+        if(gamepad1.yWasPressed()){
+            isUp=!isUp;
+        }
+        if(!isUp){
+            flowerServo.setPosition(0.1);
+        } else if (isUp) {
+            flowerServo.setPosition(0);
+        }
 
 
         //setting final power levels
@@ -210,6 +216,7 @@ public class simpleDrive extends OpMode {
         intakeBack.setPower(0);
         intakeForward.setPower(0);
         shoot.shooter.setPower(0);
+        flowerServo.setPosition(0);
     }
 
 }
