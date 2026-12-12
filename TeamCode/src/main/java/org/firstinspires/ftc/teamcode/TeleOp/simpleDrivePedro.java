@@ -188,27 +188,26 @@ public class simpleDrivePedro extends OpMode {
         if(gamepad1.bWasPressed()){
             isReversed=!isReversed;
         }
+        DrivePowers powers;
         if (isReversed) {
-            DrivePowers powers = ManualDrive.fieldCentric(
+            powers = ManualDrive.fieldCentric(
                     gamepad1.left_stick_y,
                     -gamepad1.left_stick_x,
                     gamepad1.right_stick_x,
                     follower.pose().heading()
 
             );
-            follower.manual(powers);
-            follower.update();
         }
         else {
-            DrivePowers powers = ManualDrive.fieldCentric(
+            powers = ManualDrive.fieldCentric(
                     -gamepad1.left_stick_y,
                     gamepad1.left_stick_x,
                     gamepad1.right_stick_x,
                     follower.pose().heading()
             );
-            follower.manual(powers);
-            follower.update();
         }
+        follower.manual(powers);
+        follower.update();
 
 
         Pose robotPose = follower.pose();
