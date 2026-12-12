@@ -21,11 +21,11 @@ public class simpleDrive extends OpMode {
     private DcMotor rightBackDrive = null;
     private DcMotor intakeForward = null;
     private DcMotor intakeBack = null;
-    private DcMotorEx shooter = null;
+
     private Servo blocker = null;
     private Servo blockerFront = null;
     private Servo flowerServo = null;
-    double shooterVelocity = 0;
+
     boolean isReversed = false;
     boolean stoper = false;
 
