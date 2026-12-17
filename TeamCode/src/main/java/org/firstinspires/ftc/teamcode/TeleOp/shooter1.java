@@ -9,7 +9,7 @@ public class shooter1 {
     public DcMotorEx shooter = null;
     private double previous_time = 0;
     private double previous_error = 0;
-    public static double NEW_P = 0.001;
+    public static double NEW_P = 0.003;
     public static double NEW_D = 0.0000003;
     public static double NEW_F = 0.0004;
 

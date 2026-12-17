@@ -42,7 +42,7 @@ public class Path3 extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                shoot(1600, 3000),
+                shoot(1600, 8000),
                 follow(follower, path1()),
                 follow(follower, path2()),
                 follow(follower, path3()),

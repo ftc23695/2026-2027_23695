@@ -99,7 +99,6 @@ public class simpleDrive extends OpMode {
 //    -x joystickL +x    -x joystickR +x
 //           -y                 -y
 //
-        flowerServo.setPosition(0.2);
         double drive = -gamepad1.left_stick_y;
         double strafe = gamepad1.left_stick_x;
         double turn = gamepad1.right_stick_x;
@@ -177,7 +176,7 @@ public class simpleDrive extends OpMode {
             isUp=!isUp;
         }
         if(!isUp){
-            flowerServo.setPosition(0.1);
+            flowerServo.setPosition(0.88);
         } else if (isUp) {
             flowerServo.setPosition(0);
         }
@@ -202,6 +201,7 @@ public class simpleDrive extends OpMode {
         telemetry.addData("left rear motor expected", "power = %.2f", leftBackPower);
         telemetry.addData("right rear motor expected", "power = %.2f", rightBackPower);
         telemetry.addData("shooter velocity", "velocity = %.2f", shoot.shooter.getVelocity());
+        telemetry.addData("Servo",flowerServo.getPosition());
         telemetry.addData("Reversed:", isReversed);
 
     }
